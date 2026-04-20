@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ช่วยเลือกให้จบ</title>
+
+<style>
+body {
+  background:#0a0a0f;
+  color:white;
+  font-family:sans-serif;
+  padding:20px;
+}
+h1 { font-size:24px; }
+
+textarea, input {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:#111;
+  border:1px solid #333;
+  color:white;
+  border-radius:10px;
+}
+
+button {
+  width:100%;
+  padding:16px;
+  margin-top:15px;
+  background:#7c6bff;
+  border:none;
+  border-radius:12px;
+  color:white;
+  font-size:16px;
+}
+
+.result {
+  margin-top:20px;
+  padding:20px;
+  background:#111;
+  border-radius:12px;
+  display:none;
+}
+
+.premium {
+  margin-top:20px;
+  padding:15px;
+  background:#1a1a2e;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ช่วยเลือกให้จบ</h1>
+<p>ไม่ต้องคิดเยอะ ใส่ข้อมูลมา เดี๋ยวช่วยฟันธงให้</p>
+
+<input id="question" placeholder="คุณกำลังจะตัดสินใจอะไร">
+<textarea id="optionA" placeholder="ตัวเลือก A"></textarea>
+<textarea id="optionB" placeholder="ตัวเลือก B"></textarea>
+<textarea id="concern" placeholder="คุณกังวลอะไร (เช่น กลัวไม่คุ้ม / กลัวโดนหลอก)"></textarea>
+
+<button onclick="decide()">ช่วยเลือกให้</button>
+
+<div class="result" id="resultBox">
+  <h3 id="finalChoice"></h3>
+  <p id="reason"></p>
+  <p id="risk"></p>
+  <p id="summary"></p>
+
+  <div class="premium">
+    <p>🔒 วิเคราะห์ลึกเพิ่มเติม:</p>
+    <ul>
+      <li>สิ่งที่คุณยังมองไม่เห็น</li>
+      <li>ความเสี่ยงที่ซ่อนอยู่</li>
+      <li>คำถามที่ควรถามก่อนจ่ายเงิน</li>
+    </ul>
+    <p>ปลดล็อกรายงานเต็ม (เร็วๆ นี้)</p>
+  </div>
+</div>
+
+<script>
+function decide() {
+
+  let a = document.getElementById("optionA").value.toLowerCase();
+  let b = document.getElementById("optionB").value.toLowerCase();
+  let concern = document.getElementById("concern").value.toLowerCase();
+
+  let scoreA = 0;
+  let scoreB = 0;
+
+  // ===== LOGIC =====
+
+  if (a.includes("ถูก")) scoreA += 2;
+  if (a.includes("ลด")) scoreA += 1;
+
+  if (b.includes("รีวิว")) scoreB += 3;
+  if (b.includes("น่าเชื่อถือ")) scoreB += 2;
+
+  if (a.includes("เสี่ยง")) scoreA -= 2;
+  if (b.includes("เสี่ยง")) scoreB -= 2;
+
+  if (concern.includes("โดนหลอก")) {
+    scoreA -= 1;
+    scoreB -= 1;
+  }
+
+  // ===== DECISION =====
+
+  let choice = "";
+  let reason = "";
+  let risk = "";
+  let summary = "";
+
+  if (scoreB > scoreA) {
+    choice = "เลือก B";
+    reason = "ตัวเลือก B ดูมีความน่าเชื่อถือและเสถียรกว่า";
+    risk = "ตรวจสอบรีวิวปลอมเพิ่มเติมก่อนตัดสินใจ";
+  } else {
+    choice = "เลือก A";
+    reason = "ตัวเลือก A ดูคุ้มค่ากว่าในภาพรวม";
+    risk = "เช็คเงื่อนไขเพิ่มเติมก่อนจ่ายเงิน";
+  }
+
+  summary = "ถ้าคุณอยากตัดสินใจแบบไม่ต้องคิดเยอะ เลือก " + choice;
+
+  // ===== OUTPUT =====
+
+  document.getElementById("finalChoice").innerText = "คำตอบ: " + choice;
+  document.getElementById("reason").innerText = "เหตุผล: " + reason;
+  document.getElementById("risk").innerText = "ข้อควรระวัง: " + risk;
+  document.getElementById("summary").innerText = summary;
+
+  document.getElementById("resultBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
